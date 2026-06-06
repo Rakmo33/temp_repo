@@ -1,0 +1,104 @@
+<div class="processor-container">
+
+  <!-- Idle State -->
+  <ng-container *ngIf="job?.status === 'idle'">
+    <div class="idle-card card">
+      <i class="fa-solid fa-film"></i>
+      <h2>AI Video Stream Optimizer</h2>
+      <p>Process a demo video to see human detection and background blurring in action.</p>
+      <button class="start-btn" (click)="startProcessing()">
+        <i class="fa-solid fa-play-circle"></i>
+        Start Demo
+      </button>
+    </div>
+  </ng-container>
+
+  <!-- Processing State -->
+  <ng-container *ngIf="job?.status === 'processing'">
+    <div class="processing-card card">
+      <div class="spinner"></div>
+      <h2>Processing Video...</h2>
+      <p>Detecting humans and blurring background. This will take a moment.</p>
+    </div>
+  </ng-container>
+
+  <!-- Completed State -->
+  <ng-container *ngIf="job?.status === 'completed'">
+    <div class="results-grid">
+      
+      <!-- Video Players -->
+      <div class="video-panel card">
+        <h3>Original Stream</h3>
+        <video #originalVideo class="video-player" 
+               src="https://media.istockphoto.com/id/2214278434/video/aerial-view-of-atlanta-skyline.mp4?p=1&s=mp4-640x640-is&k=20&c=Opd1crw6DBPtiTK0PXx6f0NYHxf6sqAxEYtFCEYvtks="
+               autoplay loop playsinline></video>
+      </div>
+
+      <div class="video-panel card">
+        <h3>Processed Stream (Optimized)</h3>
+        <div class="video-wrapper">
+          <video #processedVideo class="video-player" 
+                 src="https://media.istockphoto.com/id/2214278434/video/aerial-view-of-atlanta-skyline.mp4?p=1&s=mp4-640x640-is&k=20&c=Opd1crw6DBPtiTK0PXx6f0NYHxf6sqAxEYtFCEYvtks="
+                 autoplay muted loop playsinline></video>
+          <div class="blur-overlay"></div>
+          <div class="human-focus"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div class="dashboard-panel card">
+        <div class="dashboard-header">
+          <h3>Optimization Results</h3>
+          <button class="reset-btn" (click)="reset()">
+            <i class="fa-solid fa-sync-alt"></i> Reset
+          </button>
+        </div>
+        
+        <div class="stats-and-chart">
+          <div class="stats-container">
+            <div class="stat-item">
+              <span class="label"><i class="fa-solid fa-check-circle"></i> Status</span>
+              <span class="value status-completed">{{ job?.status | titlecase }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="label"><i class="fa-solid fa-clock"></i> Processing Time</span>
+              <span class="value">{{ job?.processingTime }}s</span>
+            </div>
+            <div class="stat-item">
+              <span class="label"><i class="fa-solid fa-database"></i> Original Size</span>
+              <span class="value">{{ job?.originalSize }} MB</span>
+            </div>
+             <div class="stat-item">
+              <span class="label"><i class="fa-solid fa-bolt"></i> Optimized Size</span>
+              <span class="value">{{ job?.processedSize }} MB</span>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <div class="chart-wrapper">
+                <app-chart [data]="chartData"></app-chart>
+                <div class="chart-label">
+                    <span class="percentage">{{ job?.savings }}%</span>
+                    <span class="text">Bandwidth Saved</span>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+   <!-- Failed State -->
+  <ng-container *ngIf="job?.status === 'failed'">
+    <div class="idle-card card">
+      <i class="fa-solid fa-exclamation-triangle"></i>
+      <h2>Processing Failed</h2>
+      <p>Something went wrong during the simulation. Please try again.</p>
+      <button class="start-btn" (click)="reset()">
+        <i class="fa-solid fa-refresh"></i>
+        Try Again
+      </button>
+    </div>
+  </ng-container>
+
+</div>
