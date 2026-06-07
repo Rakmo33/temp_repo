@@ -1,0 +1,73 @@
+/* Global Styles */
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Design Tokens / CSS Variables */
+:root {
+  --font-family-heading: 'Poppins', sans-serif;
+  --font-family-body: 'Lato', sans-serif;
+
+  --color-background: #1a1a2e;
+  --color-surface: #1f2a40;
+  --color-primary: #0f9b8e;
+  --color-primary-dark: #0d8276;
+  --color-secondary: #e94560;
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #a0a0c0;
+  --color-border: #2a3b57;
+
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 1rem;
+  --spacing-4: 1.5rem;
+  --spacing-5: 2rem;
+  --spacing-6: 3rem;
+
+  --border-radius: 8px;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-md: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Base Body Styles */
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-3);
+}
+
+p {
+  margin-bottom: var(--spacing-3);
+}
+
+/* Global Utility Classes */
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-5) 0;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-4);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+}
