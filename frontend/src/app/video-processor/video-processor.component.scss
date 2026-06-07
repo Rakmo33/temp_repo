@@ -1,0 +1,217 @@
+
+:host {
+  display: block;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: all 0.3s ease;
+}
+
+.idle-card, .processing-card {
+  text-align: center;
+  padding: var(--spacing-6);
+  max-width: 500px;
+  margin: 2rem auto;
+  i {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-4);
+    display: block;
+  }
+  h2 {
+    font-family: var(--font-family-heading);
+    margin-bottom: var(--spacing-2);
+  }
+  p {
+    color: var(--color-text-secondary);
+    max-width: 80%;
+    margin: 0 auto var(--spacing-4) auto;
+  }
+}
+
+.start-btn {
+  background: linear-gradient(45deg, var(--color-primary), #13c2b2);
+  color: white;
+  border: none;
+  padding: var(--spacing-3) var(--spacing-5);
+  font-family: var(--font-family-heading);
+  font-size: 1.1rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(15, 155, 142, 0.3);
+
+  i {
+    display: inline-block;
+    margin-right: var(--spacing-2);
+    font-size: 1.1rem;
+    margin-bottom: 0;
+    color: white;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(15, 155, 142, 0.5);
+  }
+}
+
+.processing-card .spinner {
+  margin: 0 auto var(--spacing-4) auto;
+  width: 60px;
+  height: 60px;
+  border: 5px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+  gap: var(--spacing-4);
+  grid-template-areas:
+    "video1 video2"
+    "dash   dash";
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "video1"
+      "video2"
+      "dash";
+  }
+}
+
+.video-panel {
+  &:nth-child(1) { grid-area: video1; }
+  &:nth-child(2) { grid-area: video2; }
+  h3 {
+    margin-bottom: var(--spacing-3);
+    font-size: 1.2rem;
+  }
+}
+
+.video-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--border-radius);
+  background-color: #000;
+  cursor: pointer;
+}
+
+.video-wrapper {
+  position: relative;
+  .blur-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    backdrop-filter: blur(12px);
+    z-index: 1;
+    pointer-events: none;
+    clip-path: polygon(0% 0%, 0% 100%, 25% 100%, 25% 25%, 75% 25%, 75% 75%, 25% 75%, 25% 100%, 100% 100%, 100% 0%);
+  }
+
+  .human-focus {
+    display: none;
+  }
+}
+
+.dashboard-panel {
+  grid-area: dash;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-4);
+  h3 { margin: 0; }
+}
+
+.reset-btn {
+  background: var(--color-secondary);
+  color: white;
+  border: none;
+  padding: var(--spacing-2) var(--spacing-3);
+  font-family: var(--font-family-body);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  i { margin-right: var(--spacing-2); }
+  &:hover { background-color: #c73e54; }
+}
+
+.stats-and-chart {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-4);
+  align-items: center;
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-4);
+}
+
+.stat-item {
+  background-color: #1a1a2e;
+  padding: var(--spacing-3);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--color-primary);
+  .label {
+    display: block;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-2);
+    i { margin-right: var(--spacing-2); }
+  }
+  .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: var(--font-family-heading);
+    &.status-completed { color: var(--color-primary); }
+  }
+}
+
+.chart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 250px;
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 220px;
+    height: 220px;
+}
+
+.chart-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    .percentage {
+        display: block;
+        font-size: 2.5rem;
+        font-family: var(--font-family-heading);
+        font-weight: 700;
+        color: var(--color-primary);
+    }
+    .text {
+        display: block;
+        font-size: 1rem;
+        color: var(--color-text-secondary);
+    }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
